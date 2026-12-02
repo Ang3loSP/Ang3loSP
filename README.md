@@ -1,8 +1,8 @@
 # Hello Hi, I'm Angelo Puza 👋
 
-**Junior .NET Developer & Full Stack Software Developer** based in Johannesburg, South Africa.
+**Full Stack .NET Software Developer (`C#` · `ASP.NET Core` · `React` · `TypeScript`)** based in Johannesburg, South Africa.
 
-I'm one of two in-house developers on a live ASP.NET Core Blazor Server ERP at PMD Dies & Stereos, and I'm completing an NQF Level 5 Full Stack Web & Software Development qualification. I like root-cause debugging, clean architecture & shipping things that actually run.
+I'm one of two in-house developers on a live ASP.NET Core Blazor Server ERP at PMD Dies & Stereos, and I'm completing an NQF Level 5 Full Stack Software Developer qualification. I specialize in root-cause debugging, database concurrency safeguards, and shipping reliable production software.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-angelo--puza.co.za-1F3864?style=for-the-badge&logo=vercel&logoColor=white)](https://angelo-puza.co.za)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/angelo-puza-394b28266/)
@@ -11,53 +11,53 @@ I'm one of two in-house developers on a live ASP.NET Core Blazor Server ERP at P
 
 ## 🔭 What I'm up to
 
-- 💼 **Junior Developer at PMD Dies & Stereos** (Jul 2026 – present): 35 merged pull requests to a production ERP, plus internal tools I built from scratch
-- 🚀 Building **DispatchTrack**, a full-stack logistics dispatch platform (my flagship project, now live)
-- 🗺️ Developing a dispatch route planner (Blazor Server, Dapper, Leaflet/OpenStreetMap) with OSRM road-following routes
-- 📚 Studying Full Stack Web & Software Development (NQF Level 5) at AIE
-- 🐍 Learning Python
-- 🔎 Open to junior developer or QA roles in South Africa or remote
+- 💼 **Junior Software Developer at PMD Dies & Stereos** (Jul 2026 – Present): Shipped **57 merged pull requests (128 commits, 50+ deliverables)** to a live production ERP, plus internal tools built from scratch
+- 🚀 Maintaining **DispatchTrack**, my flagship full-stack logistics dispatch platform (live in production)
+- 🗺️ Recently shipped an integrated **dispatch route-planning module** (`C#`, `Blazor Server`, `Dapper`, `TomTom Geocoding API`, `Leaflet/OpenStreetMap`) that geocodes addresses, clusters stops into optimized trips, and generates driver TripSheets
+- 📚 Completing an **Occupational Certificate: Full Stack Software Developer (NQF Level 5)** at AIE
+- 🐍 Expanding my Python skills alongside daily C# / .NET and TypeScript work
+- 🔎 Open to **Junior Full-Stack or .NET Software Developer** opportunities in South Africa or remote
 
 ---
 
 ## 💼 Professional work
 
-At PMD Dies & Stereos I extend **PMDEdge**, a custom ASP.NET Core Blazor Server production management ERP (quoting, job tickets, production, warehouse/dispatch, invoicing). The code is private, but here's what I've done:
+At PMD Dies & Stereos I extend **PMDEdge (PMDOnline)**, a live ASP.NET Core Blazor Server production management ERP spanning quoting, job tickets, production, warehouse/dispatch, invoicing, and admin modules. The repository is private, but here is what I have delivered:
 
-- Fixed quoting-engine defects behind inconsistent customer pricing & bound PDF previews to the selected revision
-- Rewrote operator shift clock-in logic against a 20-case truth table & added xUnit tests
-- Built **Flexopedia**, an internal documentation platform embedded in the ERP
-- Built a site-wide search system from scratch (Python indexing, weighted relevance scoring, accessible UI)
-- Delivered new workflows backed by idempotent SQL configuration & rollback scripts
-- Every change root-caused & runtime-verified before release, through Azure DevOps & GitHub
+- **Quoting & Invoicing Reliability:** Eliminated customer pricing discrepancies across 5 quoting modules, locked PDF previews strictly to selected ticket revisions, guarded discount calculations against value-swap defects, and resolved an invoicing wizard crash
+- **Concurrency & Data Integrity:** Serialized job-ticket cloning via SQL Server `sp_getapplock` to eliminate ID race conditions, engineered a fail-closed production hold preventing premature task release on queried tickets, prevented routing to inactive staff, and built an Undo Supersede recovery workflow
+- **Workflows & SQL Migrations:** Delivered full-stack business workflows backed by idempotent SQL migration and rollback scripts, including an alternative cutting-machine workflow, popup-first revision selection with a live cool-off countdown, priority task delegation, and real-time warehouse picking alerts
+- **Blazor UI & Automated Testing:** Resolved Blazor Server lifecycle refresh hangs and CSS stacking-context modal traps; refactored QC checklist gating across revisions and product categories (**36 passing xUnit tests**) and validated operator shift clock-in rules against a 20-case truth table
+- **Internal Platforms:** Designed and built **Flexopedia** (an embedded ERP knowledge base with interactive process diagrams and governance checklists) alongside a Python-indexed site-wide search engine with weighted relevance scoring and ARIA-accessible dark/light UI
+- Every change root-caused and runtime-verified before release via Azure DevOps and GitHub
 
 ---
 
 ## ⭐ Featured projects
 
 ### [DispatchTrack](https://github.com/Ang3loSP/DispatchTrack) | [Live demo](https://dispatchtrack.onrender.com)
-Role-based dispatch platform (Admin, Dispatcher, Driver) with a live dashboard & mobile-first driver portal, deployed at $0/month as a single Docker container.
-- JWT auth with rotating httpOnly refresh tokens & replay detection
-- Server-enforced job state machine with PostgreSQL `xmin` optimistic concurrency & audit history
-- Redis cache-aside with PostgreSQL fallback, 50 xUnit integration tests, Docker & GitHub Actions CI/CD
-- WCAG AA frontend & 5 Architecture Decision Records (ADRs)
-- **Stack:** React 19, TypeScript, ASP.NET Core 10, PostgreSQL, Redis, Docker
+Role-based dispatch platform (Admin, Dispatcher, Driver) with a live dashboard and mobile-first driver portal, deployed at $0/month as a single multi-stage Docker container.
+- JWT authentication (15-min access tokens) with rotating SHA-256 hashed httpOnly refresh tokens, replay detection, and rate-limited endpoints
+- Server-enforced job state machine (`Pending → Assigned → InTransit → Delivered/Failed`) with PostgreSQL `xmin` optimistic concurrency and full audit history
+- Cache-aside Redis caching (30s TTL) with transparent PostgreSQL fallback, **50 xUnit integration tests**, Docker, and GitHub Actions CI/CD
+- WCAG AA accessible React frontend (TanStack Query, Tailwind v4, 8 custom UI primitives) and 5 Architecture Decision Records (ADRs)
+- **Stack:** React 19, TypeScript, ASP.NET Core 10, PostgreSQL, Redis, Docker, GitHub Actions
 
-> The demo runs on a free tier, so the first load after idle can take 30-50 seconds.
+> The demo runs on a free tier, so the first load after idle can take 30–50 seconds.
 
 ### [TechStock IMS](https://github.com/Ang3loSP/TechStock-IMS)
-Role-secured inventory system with a public REST API, analytics dashboard & in-memory caching.
-- Controller-Service-Repository architecture, custom middleware, xUnit + Moq tests
+Role-secured inventory management system with a public REST API, live analytics dashboard, and 5-minute in-memory caching with write-invalidation.
+- Layered Controller-Service-Repository architecture, custom security/logging middleware, and xUnit + Moq unit tests
 - **Stack:** ASP.NET Core 8 MVC, C#, EF Core, SQL Server, ASP.NET Identity
 
 ### [BugTrack](https://github.com/Ang3loSP/BugTrack)
-QA-focused bug & test case management system.
-- Server-enforced bug lifecycle (New → In Progress → Fixed → Retest → Closed/Reopened)
-- Bidirectional bug-to-test-case linking & a dashboard with pass rate
+QA-focused defect and test-case management system.
+- Server-enforced bug lifecycle (`New → In Progress → Fixed → Retest → Closed/Reopened`) with per-execution run history
+- Bidirectional bug-to-test-case traceability and a dashboard summarizing open defects and pass rates
 - **Stack:** ASP.NET Core 8 MVC, C#, EF Core, SQL Server, Bootstrap 5
 
 ### [SmartGear Online](https://github.com/Ang3loSP/SmartGear-Online) | [Live demo](https://smartgear-angelopuza-bge0fma2hcfzfwdf.southafricanorth-01.azurewebsites.net/)
-Full-stack e-commerce platform with cart, authentication & order processing, deployed to Azure with CI/CD.
+Full-stack e-commerce platform with product catalog, cart, authentication, and order processing over a code-first database, deployed to Azure with CI/CD.
 - **Stack:** ASP.NET Core 8 MVC, C#, EF Core, SQL Server, SignalR, Azure
 
 ---
@@ -96,10 +96,10 @@ Full-stack e-commerce platform with cart, authentication & order processing, dep
 
 ## 🧪 How I work
 
-- **Root-cause first:** I find why something broke before I fix it, then verify the fix at runtime
-- **Testing matters:** xUnit & Moq unit tests, plus integration tests with `WebApplicationFactory`
-- **Document decisions:** my projects include READMEs & ADRs explaining the trade-offs
-- **Honest about limits:** each project lists its known limitations
+- **Root-cause first:** I trace why something broke before writing a fix, then verify it at runtime
+- **Testing matters:** xUnit and Moq unit tests, plus integration tests with `WebApplicationFactory`
+- **Document decisions:** My projects include READMEs and ADRs explaining architectural trade-offs
+- **Honest about limits:** Each project documents its known limitations and edge cases
 
 ---
 
@@ -111,5 +111,5 @@ English, Zulu & Xhosa (fluent)
 
 ## 📫 Let's connect
 
-- 🌐 [Portfolio](https://angelo-puza-portfolio.vercel.app)
+- 🌐 [Portfolio](https://angelo-puza.co.za)
 - 💼 [LinkedIn](https://www.linkedin.com/in/angelo-puza-394b28266/)
